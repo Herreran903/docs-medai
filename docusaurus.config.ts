@@ -7,7 +7,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 const config: Config = {
   title: 'MedAI Docs',
   tagline: 'Documentation for the clinical entity extraction platform',
-  favicon: 'img/favicon.ico',
+  favicon: 'img/logo.svg',
 
   future: {
     v4: true,
@@ -35,7 +35,11 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
-          editUrl: 'https://github.com/Herreran903/docs-medai/tree/main/',
+          // The pages of api/front are written during the build, so they have no file to edit.
+          editUrl: ({docPath}) =>
+            docPath.startsWith('api/front/')
+              ? undefined
+              : `https://github.com/Herreran903/docs-medai/tree/main/docs/${docPath}`,
         },
         blog: false,
         theme: {
@@ -53,10 +57,10 @@ const config: Config = {
     },
 
     navbar: {
-      title: 'MedAI',
+      style: 'dark',
       logo: {
-        alt: 'MedAI Logo',
-        src: 'img/logo.svg',
+        alt: 'MedAI',
+        src: 'img/logo-name.svg',
       },
       items: [
         {

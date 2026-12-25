@@ -4,27 +4,46 @@
  * work well for content-centric websites.
  */
 
-/* You can override the default Infima variables here. */
+/* The colours of the MedAI page. */
 :root {
-  --ifm-color-primary: #2e8555;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
+  --medai-bar: #1a5c49;
+  --medai-bar-deep: #0c3428;
+  --ifm-color-primary: #1a5c49;
+  --ifm-color-primary-dark: #175342;
+  --ifm-color-primary-darker: #164e3e;
+  --ifm-color-primary-darkest: #124033;
+  --ifm-color-primary-light: #1d6550;
+  --ifm-color-primary-lighter: #1e6a54;
+  --ifm-color-primary-lightest: #22785f;
   --ifm-code-font-size: 95%;
+  --ifm-button-border-radius: 3px;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 }
 
 /* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
-  --ifm-color-primary: #25c2a0;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
+  --ifm-color-primary: #7fcbb3;
+  --ifm-color-primary-dark: #68c1a5;
+  --ifm-color-primary-darker: #5cbd9e;
+  --ifm-color-primary-darkest: #43a485;
+  --ifm-color-primary-light: #96d5c1;
+  --ifm-color-primary-lighter: #a2d9c8;
+  --ifm-color-primary-lightest: #c5e8dd;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+/* The bar and the footer are green in both modes. */
+.navbar {
+  --ifm-navbar-background-color: var(--medai-bar);
+  --ifm-navbar-link-color: #fff;
+  --ifm-navbar-link-hover-color: #c5e8dd;
+  --ifm-menu-color-active: #c5e8dd;
+}
+
+.navbar__logo {
+  height: 1.6rem;
+}
+
+.footer {
+  --ifm-footer-background-color: var(--medai-bar-deep);
 }

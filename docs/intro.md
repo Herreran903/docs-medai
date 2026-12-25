@@ -4,37 +4,49 @@ sidebar_position: 1
 
 # MedAI
 
-MedAI is a web application focused on clinical entity extraction from medical text and documents (PDF, DOCX, free text). The platform combines a FastAPI (Python) backend and a React/Next.js frontend to deliver end-to-end clinical NLP.
+MedAI reads intensive care notes written in Spanish and finds 23 kinds of clinical data in them:
+ventilator settings, blood gases, vital signs, patient data and diagnoses. It is part of an
+undergraduate thesis at Universidad del Valle. It is a demonstration, not a medical device.
 
-## Architecture
+## Models
 
-- **Backend (FastAPI)**: exposes endpoints like `POST /extract`, `POST /extract-batch`, and `GET /notes/{id}` to process text and fetch results.
-- **Supported models**: LSTM, Transformers such as BETO/Roberta, and LLMs such as GPT/Claude.
-- **Persistence**: results are stored in MongoDB.
-- **OpenAPI**: specs are generated automatically by `scripts/export_openapi.py` in the backend repo, one per service (gateway + model services).
+| Model      | Where it runs |
+| ---------- | ------------- |
+| CRF        | Browser       |
+| BiLSTM     | Browser       |
+| BiLSTM-CRF | Backend       |
+| RoBERTa    | Backend       |
+| LLM        | Backend       |
 
-## Frontend
+## Web page
 
-The frontend consumes the backend API and provides helpers, types, and hooks documented with TypeDoc. This makes it easy to integrate extraction features in web interfaces.
+The [app](https://medai-frontend-seven.vercel.app/) runs CRF and BiLSTM inside the browser, without a
+server. With these two models the note never leaves the computer that opens it.
 
-## Documentation and deployment
+- **Files**: TXT, DOCX, DOC and PDF files are read in the browser. A PDF that is only a picture has no
+  text to read.
+- **Storage**: notes are kept in the `localStorage` of the browser, grouped by episode, until they are
+  removed from the list. On a shared computer, anyone who opens the page in the same browser can see
+  them.
 
-Documentation lives in a separate repository (`docs-medai`) built with Docusaurus. In CI:
+## Backend
 
-- The frontend repo is cloned to generate Markdown with TypeDoc.
-- The backend repo is cloned to generate multiple specs under `openapi/` (plus a legacy `openapi.json`).
-- The spec is rendered with ReDoc.
+The [backend](https://github.com/Herreran903/medai-api) is optional. It is only needed for BiLSTM-CRF,
+RoBERTa and the LLM, which stay grey in the app unless `NEXT_PUBLIC_MODELS_URL` points to a running
+backend. With one of them selected, the note is sent to that backend.
 
-The site is published on GitHub Pages with `baseUrl=/docs-medai/`, and the OpenAPI is served at:
-`https://herreran903.github.io/docs-medai/openapi/gateway.json`,
-`https://herreran903.github.io/docs-medai/openapi/ner-transformer.json`,
-`https://herreran903.github.io/docs-medai/openapi/ner-bilstm.json`,
-`https://herreran903.github.io/docs-medai/openapi/ner-llm.json`.
+It is a FastAPI gateway with one service per model, and it stores its results in MongoDB. Its endpoints
+are in the [Backend API](/backend-api).
 
-## Main repositories
+## This site
 
-- Frontend: https://github.com/Herreran903/medai-frontend
+It is built with Docusaurus and published on GitHub Pages on every push to `main`:
+
+- The [Frontend API](/docs/api/front) pages come from the code of the app, through TypeDoc.
+- The [Backend API](/backend-api) page shows with ReDoc the OpenAPI files that the backend exports.
+
+## Repositories
+
+- App: https://github.com/Herreran903/medai-frontend
 - Backend: https://github.com/Herreran903/medai-api
 - Documentation: https://github.com/Herreran903/docs-medai
-- Published site: https://herreran903.github.io/docs-medai/
-- App: https://medai-frontend-seven.vercel.app/
