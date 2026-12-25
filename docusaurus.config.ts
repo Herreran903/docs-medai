@@ -87,7 +87,7 @@ const config: Config = {
           position: 'right',
         },
         {
-          href: 'https://github.com/Herreran903/medai-backend',
+          href: 'https://github.com/Herreran903/medai-api',
           label: 'Backend',
           position: 'right',
         },

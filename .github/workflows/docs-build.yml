@@ -36,7 +36,7 @@ jobs:
       - name: Generate API docs
         env:
           FRONT_REPO: Herreran903/medai-frontend
-          BACK_REPO: Herreran903/medai-backend
+          BACK_REPO: Herreran903/medai-api
           BACK_BRANCH: main
           FRONT_REPO_TOKEN: ${{ secrets.GH_PAT }}
           BACK_REPO_TOKEN: ${{ secrets.GH_PAT }}

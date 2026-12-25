@@ -6,7 +6,7 @@ TMP_DIR="${ROOT_DIR}/.tmp"
 BACK_REPO_DIR="${TMP_DIR}/repo-back"
 
 # Repo config (override via env in GitHub Actions)
-BACK_REPO="${BACK_REPO:-Herreran903/medai-backend}"
+BACK_REPO="${BACK_REPO:-Herreran903/medai-api}"
 BACK_BRANCH="${BACK_BRANCH:-main}"
 BACK_REPO_URL="${BACK_REPO_URL:-https://github.com/${BACK_REPO}.git}"
 BACK_REPO_TOKEN="${BACK_REPO_TOKEN:-${GH_PAT:-}}"

@@ -34,7 +34,7 @@ The site is published on GitHub Pages with `baseUrl=/docs-medai/`, and the OpenA
 ## Main repositories
 
 - Frontend: https://github.com/Herreran903/medai-frontend
-- Backend: https://github.com/Herreran903/medai-backend
+- Backend: https://github.com/Herreran903/medai-api
 - Documentation: https://github.com/Herreran903/docs-medai
 - Published site: https://herreran903.github.io/docs-medai/
 - App: https://medai-frontend-seven.vercel.app/
