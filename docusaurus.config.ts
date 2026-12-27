@@ -64,10 +64,10 @@ const config: Config = {
       },
       items: [
         {
-          type: 'docSidebar',
-          sidebarId: 'overviewSidebar',
+          to: '/',
           position: 'left',
           label: 'Overview',
+          activeBaseRegex: '^/docs-medai/(docs/intro)?$',
         },
         {
           type: 'docSidebar',
@@ -110,8 +110,8 @@ const config: Config = {
           title: 'MedAI',
           items: [
             {
-              label: 'Platform Overview',
-              to: '/docs/intro',
+              label: 'Overview',
+              to: '/',
             },
           ],
         },
@@ -142,7 +142,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} MedAI. Clinical NLP & AI Platform.`,
+      copyright: `Copyright © ${new Date().getFullYear()} MedAI`,
     },
 
     prism: {
